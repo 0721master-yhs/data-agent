@@ -1,0 +1,21 @@
+[project]
+name = "data-agent"
+version = "0.1.0"
+description = "掌柜问数：基于 LangGraph 的 NL2SQL 智能问数系统（MySQL 元数据 + Qdrant 向量召回 + Elasticsearch 全文召回）"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncmy>=0.2.11",
+    "cryptography>=46.0.5",
+    "elasticsearch[async]>=8,<9",
+    "fastapi[standard]>=0.134.0",
+    "jieba>=0.42.1",
+    "langchain>=1.2.10",
+    "langchain-huggingface>=1.2.0",
+    "langchain-openai>=1.1.10",
+    "langgraph>=1.0.10",
+    "loguru>=0.7.3",
+    "omegaconf>=2.3.0",
+    "pyyaml>=6.0.3",
+    "qdrant-client>=1.17.0",
+    "sqlalchemy>=2.0.47",
+]

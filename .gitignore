@@ -1,0 +1,43 @@
+# ===================== 敏感配置 =====================
+# 真实配置包含数据库密码与大模型 API Key，绝不入库
+conf/app_config.yaml
+conf/*.local.yaml
+
+# ===================== Python =====================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# ===================== IDE =====================
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# ===================== 日志 =====================
+logs/
+*.log
+
+# ===================== 模型权重（体积大，本地放置） =====================
+docker/embedding/bge-large-zh-v1.5/
+*.bin
+*.safetensors
+*.onnx
+*.gguf
+*.pt
+
+# ===================== 运行产物 =====================
+output/
+temp-files/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===================== 系统 =====================
+.DS_Store
+Thumbs.db

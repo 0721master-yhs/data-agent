@@ -1,0 +1,57 @@
+# ============================================================================
+# 掌柜问数 · 应用配置模板
+# ----------------------------------------------------------------------------
+# 使用方式：cp conf/app_config.example.yaml conf/app_config.yaml，然后按实际情况修改。
+# 真实 conf/app_config.yaml 已被 .gitignore 忽略，请勿把密码 / API Key 提交到仓库。
+# ============================================================================
+
+logging:
+  file:
+    enable: true
+    level: INFO
+    path: logs
+    rotation: "10 MB"
+    retention: "7 days"
+  console:
+    enable: true
+    level: INFO
+
+# ---------------------------- 元数据库（表/字段/指标元数据） ----------------------------
+db_meta:
+  host: localhost
+  port: 3306
+  user: root
+  password: your-mysql-password
+  database: meta
+
+# ---------------------------- 数据仓库（业务数据，SQL 实际执行库） ----------------------------
+db_dw:
+  host: localhost
+  port: 3306
+  user: root
+  password: your-mysql-password
+  database: dw
+
+# ---------------------------- Qdrant 向量库（字段 / 指标语义召回） ----------------------------
+qdrant:
+  host: localhost
+  port: 6333
+  embedding_size: 1024   # 与 embedding 模型输出维度一致（bge-large-zh-v1.5 = 1024）
+
+# ---------------------------- Embedding 服务（TEI，容器内 80 端口映射到 8081） ----------------------------
+embedding:
+  host: localhost
+  port: 8081
+  model: BAAI/bge-large-zh-v1.5
+
+# ---------------------------- Elasticsearch（字段取值全文召回） ----------------------------
+es:
+  host: localhost
+  port: 9200
+  index_name: data_agent
+
+# ---------------------------- 大模型（OpenAI 兼容接口） ----------------------------
+llm:
+  model_name: deepseek-v4-flash
+  api_key: sk-your-api-key
+  base_url: https://api.deepseek.com
