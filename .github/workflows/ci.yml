@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Ruff 静态检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: ruff check
+        run: uvx ruff check . --output-format=github
+
+  import-check:
+    name: 导入与语法检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 uv（含 Python 3.12）
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: 安装依赖（按 uv.lock 锁定版本）
+        run: uv sync --frozen --no-install-project
+
+      - name: 生成测试用配置
+        run: cp conf/app_config.example.yaml conf/app_config.yaml
+
+      - name: 全量语法检查
+        run: ./.venv/bin/python -m compileall -q app main.py
+
+      - name: 应用导入检查
+        run: ./.venv/bin/python -c "import main; print('FastAPI app loaded:', main.app.title or 'data-agent'); print('routes:', [r.path for r in main.app.routes if getattr(r, 'path', '').startswith('/api')])"
+
+      - name: 智能体图导入检查
+        run: ./.venv/bin/python -c "from app.agent.graph import graph; print('LangGraph nodes:', len(graph.get_graph().nodes))"

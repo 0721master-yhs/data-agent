@@ -19,3 +19,13 @@ dependencies = [
     "qdrant-client>=1.17.0",
     "sqlalchemy>=2.0.47",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [".venv", "docker", "logs"]
+
+[tool.ruff.lint]
+# 只做「能查出真问题」的检查：语法/未定义名称/未使用导入等，不做风格强制
+select = ["E4", "E7", "E9", "F"]
+

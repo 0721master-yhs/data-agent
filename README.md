@@ -7,7 +7,8 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.0-1C3C3C)
 ![Qdrant](https://img.shields.io/badge/Qdrant-1.16-DC244C)
 ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-8.19-005571?logo=elasticsearch&logoColor=white)
-![License](https://img.shields.io/badge/License-未指定-lightgrey)
+![CI](https://github.com/0721master-yhs/data-agent/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
@@ -348,6 +349,27 @@ curl -N -X POST http://127.0.0.1:8000/api/query \
 
 ---
 
+## 开发与质量检查
+
+仓库自带 GitHub Actions（`.github/workflows/ci.yml`），每次 push / PR 会跑两个 job：
+
+| Job | 内容 |
+| --- | --- |
+| Ruff 静态检查 | `uvx ruff check .`（配置见 `pyproject.toml` 的 `[tool.ruff]`，只查语法、未定义名称、未使用导入等真问题） |
+| 导入与语法检查 | 按 `uv.lock` 装依赖 → 用示例配置生成 `conf/app_config.yaml` → `compileall` 全量语法检查 → `import main` 与 LangGraph 图加载 |
+
+本地等价命令：
+
+```bash
+uvx ruff check .                      # 静态检查
+uv sync --frozen --no-install-project # 按锁文件安装
+cp conf/app_config.example.yaml conf/app_config.yaml
+.venv/bin/python -m compileall -q app main.py
+.venv/bin/python -c "import main"
+```
+
+---
+
 ## 常见问题
 
 **Q：`build_meta_knowledge` 报连接失败？**
@@ -383,4 +405,4 @@ ES 镜像是基于官方 8.19.10 自行构建并安装 IK 插件（`docker/elast
 
 - 本项目为课程实战项目的工程实现与整理，代码以仓库为准。
 - 未入库内容：`conf/app_config.yaml`（含密钥）、`.venv/`、`logs/`、`docker/embedding/bge-large-zh-v1.5/`（1.2 GB 模型权重）。
-- 许可证：未指定。如需开源请补充 `LICENSE`。
+- 许可证：MIT，见 [LICENSE](LICENSE)。
