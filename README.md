@@ -14,6 +14,7 @@
 
 ## 目录
 
+- [界面预览](#界面预览)
 - [项目简介](#项目简介)
 - [功能特性](#功能特性)
 - [系统架构](#系统架构)
@@ -25,6 +26,16 @@
 - [配置说明](#配置说明)
 - [常见问题](#常见问题)
 - [Roadmap](#roadmap)
+
+---
+
+## 界面预览
+
+内置单页问数界面（`web/index.html`，由 `GET /` 返回）：左侧实时展示 Agent 每个节点的执行状态，右侧渲染 SQL 执行结果表格，全部基于 `POST /api/query` 的 SSE 事件驱动。
+
+![掌柜问数 · 问数界面](docs/images/query-preview.png)
+
+启动服务后浏览器打开 <http://127.0.0.1:8000/> 即可使用。
 
 ---
 
@@ -184,6 +195,10 @@ meta_config.yaml
 
 ## 接口说明
 
+### `GET /`
+
+返回前端问数页面（`web/index.html`），不参与 OpenAPI 文档；页面通过下面的 `POST /api/query` 获取数据。
+
 ### `POST /api/query`
 
 请求：
@@ -247,7 +262,9 @@ data-agent/
 │   ├── embedding/               # bge-large-zh-v1.5 模型挂载目录（模型不入库）
 │   └── mysql/                   # meta.sql / dw.sql 初始化脚本
 ├── prompts/                     # 各节点提示词模板
-├── main.py                      # FastAPI 入口
+├── web/
+│   └── index.html               # 前端单页：问数界面（GET / 返回）
+├── main.py                      # FastAPI 入口（含 / 页面路由）
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -318,6 +335,8 @@ uv run python -m app.scripts.build_meta_knowledge -c conf/meta_config.yaml
 ```bash
 uv run uvicorn main:app --host 127.0.0.1 --port 8000
 ```
+
+浏览器打开 <http://127.0.0.1:8000/> 就是问数界面；接口文档在 <http://127.0.0.1:8000/docs>。
 
 ### 7. 试一句
 
