@@ -10,6 +10,8 @@
 ![CI](https://github.com/0721master-yhs/data-agent/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
+**🌐 在线体验**：[Demo](https://0721master-yhs.github.io/data-agent/demo/) ｜ **📚 文档**：[架构设计](docs/architecture.md) · [API 参考](docs/api.md) · [部署运维](docs/deployment.md) ｜ **📖 文档站**：<https://0721master-yhs.github.io/data-agent/>
+
 ---
 
 ## 目录
@@ -26,6 +28,7 @@
 - [配置说明](#配置说明)
 - [常见问题](#常见问题)
 - [Roadmap](#roadmap)
+- [相关文档](#相关文档)
 
 ---
 
@@ -417,6 +420,18 @@ ES 镜像是基于官方 8.19.10 自行构建并安装 IK 插件（`docker/elast
 - [ ] 前端页面（对话 + 结果可视化）
 - [ ] NL2SQL 评测集与执行准确率（EX）回归
 - [ ] 元数据增量同步（改动只重建受影响的表）
+
+---
+
+## 相关文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [架构与智能体](docs/architecture.md) | 分层结构、12 节点契约、状态字段、元数据知识库与关键设计 |
+| [API 参考](docs/api.md) | `GET /`、`POST /api/query` 的请求/响应、SSE 事件与前端消费示例 |
+| [部署与运维](docs/deployment.md) | Docker 依赖、模型准备、元数据构建、Nginx、故障排查 |
+| [在线 Demo](https://0721master-yhs.github.io/data-agent/demo/) | 真实前端 + 模拟 SSE 的可交互演示 |
+| [文档站首页](https://0721master-yhs.github.io/data-agent/) | 上述文档的统一入口 |
 
 ---
 
